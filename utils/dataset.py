@@ -132,7 +132,11 @@ class EuRoCParser:
         self.color_paths_r = sorted(
             glob.glob(f"{self.input_folder}/mav0/cam1/data/*.png")
         )
-        assert len(self.color_paths) == len(self.color_paths_r)
+        if len(self.color_paths) != len(self.color_paths_r) or any(
+            os.path.basename(left) != os.path.basename(right)
+            for left, right in zip(self.color_paths, self.color_paths_r)
+        ):
+            raise ValueError("EuRoC cam0 and cam1 images must have matching timestamps")
         self.color_paths = self.color_paths[start_idx:]
         self.color_paths_r = self.color_paths_r[start_idx:]
         self.n_img = len(self.color_paths)
